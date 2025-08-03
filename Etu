@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Love Journey</title>
+  <!-- Romantic Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <!-- Motion Animation Library -->
+  <script src="https://cdn.jsdelivr.net/npm/motion@latest/dist/motion.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      background: #0b0d1a;
+      font-family: 'Great Vibes', cursive;
+      color: #ffe8f0;
+      overflow-x: hidden;
+    }
+
+    .section {
+      min-height: 100vh;
+      padding: 4rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      flex-direction: column;
+    }
+
+    .text {
+      font-size: 2rem;
+      line-height: 1.8;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: textIn 1.5s forwards ease-out;
+    }
+
+    .text:nth-child(1) { animation-delay: 0.3s; }
+    .text:nth-child(2) { animation-delay: 0.6s; }
+    .text:nth-child(3) { animation-delay: 0.9s; }
+
+    @keyframes textIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .pop-heart {
+      position: absolute;
+      font-size: 2rem;
+      color: #ff5fa3;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .star {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.5;
+    }
+
+    /* Sprinkle stars */
+    .star:nth-child(odd) { width: 6px; height: 6px; }
+    .star:nth-child(even) { width: 10px; height: 10px; }
+
+    footer {
+      padding: 2rem;
+      text-align: center;
+      font-size: 1.3rem;
+      color: #fcd1e4;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Stars -->
+  <div class="star" style="top:10%;left:15%"></div>
+  <div class="star" style="top:30%;left:60%"></div>
+  <div class="star" style="top:70%;left:25%"></div>
+  <div class="star" style="top:50%;left:80%"></div>
+  <div class="star" style="top:20%;left:40%"></div>
+
+  <!-- Sections -->
+  <section class="section">
+    <div class="text">On this road alone in a long while now, just this one heart.</div>
+    <div class="text">The distance of the throne from the roses, hurting from sharp needles.</div>
+    <div class="text">Why is being alive in life so difficult to live?</div>
+  </section>
+
+  <section class="section">
+    <div class="text">Just these two hands of mine, how far can I make it?</div>
+    <div class="text">But it’s a human heart that kept promises—not gonna give up.</div>
+    <div class="text">Looking up at the dark sky, no star from this end tonight.</div>
+  </section>
+
+  <section class="section">
+    <div class="text">Still true love guides my way, even just a tiny light.</div>
+    <div class="text">I’ve lost my way; your tiny light will help me there.</div>
+    <div class="text">Time never pauses or waits for us, we walk with it.</div>
+  </section>
+
+  <section class="section">
+    <div class="text">All the pain reminds me to keep moving forward.</div>
+    <div class="text">Life starts with never giving up.</div>
+    <div class="text">Just remember to stay focused; this journey is mine.</div>
+  </section>
+
+  <section class="section">
+    <div class="text">Even in a night with no starlight, I will keep moving.</div>
+    <div class="text">True love, you are out there, shining a tiny light.</div>
+    <div class="text">I believe this journey will guide me on my way to you.</div>
+  </section>
+
+  <section class="section">
+    <div class="text">All those years of being alone, deep in my soul, became who I am.</div>
+    <div class="text">I prayed hard to make it to you one day.</div>
+    <div class="text">May the power of the Universe protect us with one true love.</div>
+  </section>
+
+  <section class="section">
+    <div class="text">As long as the night is up above, this human heart will keep going.</div>
+    <div class="text">True love will guide me to the light at the end of the tunnel.</div>
+    <div class="text">There must be a reason we are here—our reason why.</div>
+  </section>
+
+  <section class="section">
+    <div class="text">As long as the stars still shine, I know where you are.</div>
+    <div class="text">Keep your shine, hunn, I will be there.</div>
+    <div class="text">I will make it to the end of the tunnel.</div>
+  </section>
+
+  <footer>
+    Made with 💖 by Etuuu — A Journey of Love
+  </footer>
+
+  <script>
+    const { animate } = Motion;
+
+    // Pop heart on click
+    document.body.addEventListener('click', e => {
+      const heart = document.createElement('span');
+      heart.className = 'pop-heart';
+      heart.innerText = '💖';
+      document.body.appendChild(heart);
+      heart.style.left = `${e.clientX}px`;
+      heart.style.top = `${e.clientY}px`;
+
+      animate(heart, {
+        scale: [0, 1.5],
+        opacity: [1, 0],
+        y: -60
+      }, {
+        duration: 1,
+        easing: 'ease-out',
+        onComplete: () => heart.remove()
+      });
+    });
+
+    // Floating stars animation
+    document.querySelectorAll('.star').forEach((star, i) => {
+      animate(star, {
+        y: [0, -10, 0],
+        opacity: [0.4, 0.8, 0.4]
+      }, {
+        duration: 5 + Math.random() * 3,
+        repeat: Infinity,
+        easing: 'ease-in-out',
+        delay: i * 0.5
+      });
+    });
+  </script>
+
+</body>
+</html>
